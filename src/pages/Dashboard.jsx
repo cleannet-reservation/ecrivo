@@ -93,7 +93,7 @@ export default function Dashboard() {
               <div>
                 <h3 style={{ margin: '0 0 4px 0' }}>{p.title || 'Sans titre'}</h3>
                 <p style={{ color: '#9aa0ac', margin: 0, fontSize: 13 }}>
-                  {p.genre} · {p.book_type === 'carnet' ? 'Carnet / pages' : 'Texte en chapitres'}
+                  {p.genre} · {p.book_type === 'carnet' ? 'Carnet' : 'Roman / texte court'}
                 </p>
               </div>
               <span className="badge">{p.status}</span>

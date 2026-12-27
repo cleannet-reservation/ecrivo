@@ -3,28 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { callApi } from '../lib/apiClient';
 
-// "flow" = le mode de fonctionnement interne de l'appli : 'roman' (chapitres rédigés)
-// ou 'carnet' (pages à remplir, bas contenu). La base de données et les API ne
-// connaissent que ces deux valeurs ; le type précis est transmis à l'IA via le genre.
-const BOOK_TYPES = [
-  { value: 'roman', label: 'Roman / histoire courte', flow: 'roman' },
-  { value: 'carnet', label: 'Carnet / journal (bas contenu)', flow: 'carnet' },
-  { value: 'enfants', label: 'Livre pour enfants', flow: 'roman' },
-  { value: 'guide', label: 'Guide pratique / how-to', flow: 'roman' },
-  { value: 'recettes', label: 'Livre de recettes', flow: 'roman' },
-  { value: 'devperso', label: 'Développement personnel', flow: 'roman' },
-  { value: 'coloriage', label: 'Livre de coloriage / activités (bas contenu)', flow: 'carnet' },
-  { value: 'poesie', label: 'Poésie / recueil de textes', flow: 'roman' },
-  { value: 'bio', label: 'Biographie / mémoires', flow: 'roman' },
-  { value: 'citations', label: 'Livre de citations / motivation (bas contenu)', flow: 'carnet' },
-  { value: 'autre', label: 'Autre (personnalisé)', flow: null },
-];
-
 export default function NewProject() {
   const navigate = useNavigate();
-  const [typeValue, setTypeValue] = useState('roman');
-  const [customType, setCustomType] = useState('');
-  const [customFlow, setCustomFlow] = useState('roman');
+  const [bookType, setBookType] = useState('roman');
   const [genre, setGenre] = useState('');
   const [theme, setTheme] = useState('');
   const [loading, setLoading] = useState(false);
@@ -38,18 +19,6 @@ export default function NewProject() {
 
   const [targetPages, setTargetPages] = useState(90);
   const [targetChapters, setTargetChapters] = useState(18);
-
-  const selectedType = BOOK_TYPES.find((t) => t.value === typeValue) || BOOK_TYPES[0];
-  const bookType = selectedType.flow || customFlow;
-  const isStandardType = typeValue === 'roman' || typeValue === 'carnet';
-  const typeLabel =
-    typeValue === 'autre'
-      ? customType.trim()
-      : selectedType.label.replace(/\s*\(.*?\)\s*/g, ' ').trim();
-  // Pour les deux types d'origine, rien ne change. Pour les autres, le type est
-  // ajouté au genre : il est alors transmis à toutes les étapes (plan, chapitres, fiche).
-  const fullGenre = isStandardType || !typeLabel ? genre : `${typeLabel} — ${genre}`;
-  const fullTheme = isStandardType || !typeLabel ? theme : `Type d'ouvrage : ${typeLabel}.\n${theme}`;
 
   useEffect(() => {
     loadCollections();
@@ -73,7 +42,7 @@ export default function NewProject() {
     setLoading(true);
     setIdeas(null);
     try {
-      const res = await callApi('/api/book-concept', { action: 'ideas', bookType, genre: fullGenre, theme: fullTheme });
+      const res = await callApi('/api/book-concept', { action: 'ideas', bookType, genre, theme });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
         throw new Error(errData.error || 'Erreur lors de la génération des idées.');
@@ -111,7 +80,7 @@ export default function NewProject() {
           user_id: userData.user.id,
           collection_id: finalCollectionId,
           title: idea.title,
-          genre: fullGenre,
+          genre,
           book_type: bookType,
           status: 'concept',
           concept: idea,
@@ -135,29 +104,10 @@ export default function NewProject() {
       <div className="card">
         <form onSubmit={handleGenerate}>
           <label>Type de livre</label>
-          <select value={typeValue} onChange={(e) => setTypeValue(e.target.value)}>
-            {BOOK_TYPES.map((t) => (
-              <option key={t.value} value={t.value}>{t.label}</option>
-            ))}
+          <select value={bookType} onChange={(e) => setBookType(e.target.value)}>
+            <option value="roman">Roman / histoire courte</option>
+            <option value="carnet">Carnet / journal (bas contenu)</option>
           </select>
-
-          {typeValue === 'autre' && (
-            <>
-              <label>Précise le type de livre</label>
-              <input
-                value={customType}
-                onChange={(e) => setCustomType(e.target.value)}
-                placeholder="ex: livre de blagues, cahier de mots mêlés, guide de voyage..."
-                required
-              />
-
-              <label>Structure du livre</label>
-              <select value={customFlow} onChange={(e) => setCustomFlow(e.target.value)}>
-                <option value="roman">Texte en chapitres rédigés</option>
-                <option value="carnet">Carnet : pages à remplir (bas contenu)</option>
-              </select>
-            </>
-          )}
 
           <label>Genre (ex: thriller, romance, développement personnel...)</label>
           <input value={genre} onChange={(e) => setGenre(e.target.value)} required />

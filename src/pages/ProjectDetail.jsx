@@ -461,7 +461,7 @@ export default function ProjectDetail() {
         <div>
           <h2 style={{ margin: 0 }}>{project.title}</h2>
           <p style={{ color: '#9aa0ac', margin: '4px 0 0 0', fontSize: 13 }}>
-            {project.genre} · {project.book_type === 'carnet' ? 'Carnet / pages' : 'Texte en chapitres'}
+            {project.genre} · {project.book_type === 'carnet' ? 'Carnet' : 'Roman / texte court'}
           </p>
           {originalBook && (
             <p style={{ color: '#9aa0ac', margin: '4px 0 0 0', fontSize: 13 }}>
