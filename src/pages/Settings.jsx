@@ -106,6 +106,97 @@ export default function Settings() {
           </button>
         </form>
       </div>
+
+      <div className="card" style={{ marginTop: 20 }}>
+        <h3>Comment configurer tes clés API — guide pas à pas</h3>
+        <p style={{ color: '#9aa0ac', fontSize: 14 }}>
+          Écrivo n'a pas de quota mensuel ni de coût caché : tu connectes ton propre compte
+          Anthropic (génération de texte) et ton propre compte OpenAI (couvertures). Chaque
+          génération est facturée directement par ces fournisseurs, au prix réel. Le coût est
+          faible : généralement quelques centimes par chapitre généré, environ 0,04 $ par
+          couverture, et moins de 2 à 3 € d'appels API pour un livre complet.
+        </p>
+
+        <h4 style={{ marginBottom: 6 }}>1. Créer ta clé API Anthropic (Claude)</h4>
+        <p style={{ color: '#9aa0ac', fontSize: 13, marginTop: 0 }}>
+          Utilisée pour la génération de texte : idées, plans, chapitres, styles, suites.
+        </p>
+        <ol style={{ color: '#c9cdd6', fontSize: 14, lineHeight: 1.7, paddingLeft: 20 }}>
+          <li>
+            Va sur{' '}
+            <a href="https://console.anthropic.com" target="_blank" rel="noreferrer" style={{ color: '#d4a95a' }}>
+              console.anthropic.com
+            </a>{' '}
+            et connecte-toi, ou crée un compte si tu n'en as pas encore.
+          </li>
+          <li>Dans le menu de gauche, clique sur « API Keys » (Clés API).</li>
+          <li>Clique sur « Create Key », donne-lui un nom (par exemple <em>ecrivo</em>), puis valide.</li>
+          <li>
+            La clé s'affiche <strong>une seule fois</strong>. Copie-la immédiatement dans un
+            endroit sûr — elle commence par <code>sk-ant-…</code>
+          </li>
+          <li>
+            Va dans « Billing » (Facturation), ajoute une carte bancaire et crédite ton compte
+            (5 à 10 € suffisent largement pour commencer). Sans crédit, la clé existe mais ne
+            fonctionnera pas.
+          </li>
+        </ol>
+        <p style={{ color: '#9aa0ac', fontSize: 13 }}>
+          <strong>Important :</strong> si tu perds cette clé, impossible de la retrouver ensuite —
+          il faudra simplement en créer une nouvelle. Ce n'est pas grave, l'ancienne reste valable
+          tant que tu ne la supprimes pas.
+        </p>
+
+        <h4 style={{ marginBottom: 6 }}>2. Créer ta clé API OpenAI</h4>
+        <p style={{ color: '#9aa0ac', fontSize: 13, marginTop: 0 }}>
+          Utilisée uniquement pour les images de couverture. Facultatif si tu ne génères pas de
+          couvertures.
+        </p>
+        <ol style={{ color: '#c9cdd6', fontSize: 14, lineHeight: 1.7, paddingLeft: 20 }}>
+          <li>
+            Va sur{' '}
+            <a href="https://platform.openai.com" target="_blank" rel="noreferrer" style={{ color: '#d4a95a' }}>
+              platform.openai.com
+            </a>{' '}
+            et connecte-toi, ou crée un compte.
+          </li>
+          <li>
+            Dans le menu, va sur « API Keys » (raccourci :{' '}
+            <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer" style={{ color: '#d4a95a' }}>
+              platform.openai.com/api-keys
+            </a>
+            ).
+          </li>
+          <li>Clique sur « Create new secret key », donne-lui un nom, valide.</li>
+          <li>
+            Copie-la immédiatement — elle commence par <code>sk-proj-…</code> et ne se réaffichera
+            plus jamais en entier.
+          </li>
+          <li>
+            Va dans « Settings » puis « Billing », ajoute une carte et crédite ton compte (quelques
+            euros suffisent — chaque couverture coûte environ 0,04 $).
+          </li>
+        </ol>
+
+        <h4 style={{ marginBottom: 6 }}>3. Configurer tes clés dans Écrivo</h4>
+        <ol style={{ color: '#c9cdd6', fontSize: 14, lineHeight: 1.7, paddingLeft: 20 }}>
+          <li>Colle ta clé Anthropic (<code>sk-ant-…</code>) dans le premier champ ci-dessus.</li>
+          <li>
+            Colle ta clé OpenAI (<code>sk-proj-…</code>) dans le second champ — laisse-le vide si
+            tu ne comptes générer que du texte, sans couvertures.
+          </li>
+          <li>
+            Clique sur « Enregistrer mes clés ». C'est terminé — tu peux commencer à créer ton
+            premier livre.
+          </li>
+        </ol>
+
+        <p style={{ color: '#9aa0ac', fontSize: 13 }}>
+          <strong>Confidentialité :</strong> tes clés sont personnelles et privées. Elles ne
+          servent qu'à faire fonctionner tes propres générations sur ton compte Écrivo — ne les
+          partage jamais avec qui que ce soit, y compris par email ou messagerie.
+        </p>
+      </div>
     </div>
   );
 }
